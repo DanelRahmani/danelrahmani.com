@@ -1,18 +1,54 @@
 import { AnimatePresence } from 'framer-motion';
 import { NextSeo } from 'next-seo';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useRouter } from 'next/router';
+import { useEffect, useRef, useState } from 'react';
 
 import { Lightbox, photoPill } from '../components/Lightbox';
 import { PageLayout } from '../components/PageLayout';
-import { travelImages } from '../images/travel';
+import { photoSlug, photoUrl, travelImages } from '../images/travel';
 import { buildOpenGraphUrl } from '../lib/og';
 
 const seoTitle = 'Images';
 const seoDescription = 'Photos from Japan, Australia, Switzerland and closer to home.';
 
 export default function Images() {
+  const router = useRouter();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Set while a linked photo is about to open, so the address is not cleared in between.
+  const opening = useRef(false);
+
+  // A link like /images?photo=jingu-gaien-avenue opens that photo straight away.
+  useEffect(() => {
+    if (!router.isReady) return;
+    const wanted = router.query.photo;
+    if (typeof wanted !== 'string') return;
+    const index = travelImages.findIndex((photo) => photoSlug(photo) === wanted);
+    if (index !== -1) {
+      opening.current = true;
+      setOpenIndex(index);
+    }
+    // Only on arrival: afterwards the open photo drives the address, not the reverse.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady]);
+
+  // Keep the address in step with the open photo, so it can be copied from the
+  // browser bar too. Replacing (not pushing) keeps Back leaving the page.
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (opening.current) {
+      if (openIndex === null) return;
+      opening.current = false;
+    }
+    const slug = openIndex === null ? undefined : photoSlug(travelImages[openIndex]);
+    if (router.query.photo === slug) return;
+    const query = slug ? { photo: slug } : {};
+    router.replace({ pathname: router.pathname, query }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openIndex, router.isReady]);
 
   return (
     <>
@@ -64,6 +100,7 @@ export default function Images() {
             index={openIndex}
             onClose={() => setOpenIndex(null)}
             onNavigate={setOpenIndex}
+            shareUrl={photoUrl}
           />
         )}
       </AnimatePresence>

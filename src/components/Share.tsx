@@ -7,9 +7,9 @@ import { MailIcon } from './icons/MailIcon';
 import { LinkIcon } from './icons/LinkIcon';
 import { RedditIcon } from './icons/RedditIcon';
 
-type Platform = 'x' | 'linkedin' | 'facebook' | 'reddit' | 'email';
+export type Platform = 'x' | 'linkedin' | 'facebook' | 'reddit' | 'email';
 
-const getShareUrl = (platform: Platform, title: string, url: string, text?: string, image?: string) => {
+export const getShareUrl = (platform: Platform, title: string, url: string, text?: string, image?: string) => {
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(title);
   const txt = encodeURIComponent(text ?? title);
@@ -67,7 +67,7 @@ function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const IconMap: Record<Platform, React.ElementType> = {
+export const IconMap: Record<Platform, React.ElementType> = {
   x: XIcon,
   linkedin: LinkedInIcon,
   facebook: FacebookIcon,

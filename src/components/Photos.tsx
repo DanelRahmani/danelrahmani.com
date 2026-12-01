@@ -4,7 +4,7 @@ import Image, { StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { homeImages, travelImages } from '../images/travel';
+import { homeImages, photoUrl, travelImages } from '../images/travel';
 import { Lightbox } from './Lightbox';
 
 const ChevronIcon = ({ direction }: { direction: 'left' | 'right' }) => (
@@ -332,6 +332,7 @@ export const Photos = () => {
             index={openIndex}
             onClose={closeLightbox}
             onNavigate={setOpenIndex}
+            shareUrl={photoUrl}
           />
         )}
       </AnimatePresence>

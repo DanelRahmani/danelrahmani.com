@@ -421,3 +421,25 @@ export const homeImages = [
   travelImages.find((i) => i.img === groningen1)!,
   travelImages.find((i) => i.img === genevaBrunswick)!,
 ];
+
+/**
+ * A stable, readable id for a photo, used in share links like
+ * `/images?photo=jingu-gaien-avenue`. It comes from the source file name
+ * (`JinguGaienAvenue.webp`), which Next.js keeps in the bundled path ahead of
+ * the content hash, so it stays the same when the image is recompressed.
+ */
+export const photoSlug = (photo: { img: StaticImageData }): string => {
+  const file = photo.img.src.split('/').pop() ?? '';
+  const name = file.split('.')[0];
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Za-z])([0-9])/g, '$1-$2')
+    .toLowerCase();
+};
+
+/** The shareable address of one photo on the Images page. */
+export const photoUrl = (photo: { img: StaticImageData }): string => {
+  const origin =
+    typeof window !== 'undefined' ? window.location.origin : (process.env.NEXT_PUBLIC_URL ?? '');
+  return `${origin}/images?photo=${photoSlug(photo)}`;
+};
