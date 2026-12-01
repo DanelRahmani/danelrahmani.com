@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import AvatarImage from '../../public/assets/blog/authors/danel.jpeg';
+import AvatarImage from '../../public/assets/blog/authors/danel.webp';
 
 type Props = {
   large?: boolean;

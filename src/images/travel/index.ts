@@ -70,11 +70,19 @@ import sensojiMainHall from './SensojiMainHall.jpg';
 import shinjukuGodzilla from './ShinjukuGodzilla.jpg';
 import shinjukuRain from './ShinjukuRain.jpg';
 import tokyoSunset from './TokyoSunset.jpg';
+import jinguGaienAvenue from './JinguGaienAvenue.webp';
+import jinguGaienBacklit from './JinguGaienBacklit.webp';
+import jinguGaienPath from './JinguGaienPath.webp';
+import jinguGaienPortrait1 from './JinguGaienPortrait1.webp';
+import jinguGaienPortrait2 from './JinguGaienPortrait2.webp';
 
 type TravelImage = { img: StaticImageData; title: string; alt: string };
 
+const jinguGaien = 'Jingu Gaien Ginkgo Avenue, Tokyo (Japan)';
+
 /**
- * Photos from Australia and Tokyo, added in November 2026. They are woven
+ * Photos from Australia and Tokyo, added in November 2026, plus the Jingu
+ * Gaien ginkgo photos from December 2026 (WebP, to keep them light). They are woven
  * evenly through the older set below (see `weave`) so the newest trip is
  * spread across the collage instead of sitting in one block. Ordered here so
  * consecutive entries come from different places.
@@ -91,6 +99,11 @@ const recentImages: TravelImage[] = [
     alt: 'The Sydney Opera House on Bennelong Point, seen from above the harbour',
   },
   {
+    img: jinguGaienPortrait1,
+    title: jinguGaien,
+    alt: 'Standing in a long grey coat beneath a gnarled ginkgo tree in full yellow leaf',
+  },
+  {
     img: sensojiNakamise,
     title: 'Nakamise-dori, Asakusa, Tokyo (Japan)',
     alt: 'A crowded Nakamise shopping street leading to the Hozomon gate of Senso-ji, framed by red maple leaves',
@@ -104,6 +117,11 @@ const recentImages: TravelImage[] = [
     img: threeSisters,
     title: 'Three Sisters, Blue Mountains (Australia)',
     alt: 'The Three Sisters sandstone pillars above the Jamison Valley',
+  },
+  {
+    img: jinguGaienAvenue,
+    title: jinguGaien,
+    alt: 'Two rows of tall golden ginkgo trees framing a strip of blue sky',
   },
   {
     img: sydneyHarbour,
@@ -126,6 +144,11 @@ const recentImages: TravelImage[] = [
     alt: 'Waves rolling onto Bondi Beach with the northern headland beyond',
   },
   {
+    img: jinguGaienBacklit,
+    title: jinguGaien,
+    alt: 'Sunlight shining through the yellow canopy of a ginkgo tree',
+  },
+  {
     img: shinjukuGodzilla,
     title: 'Godzilla, Shinjuku, Tokyo (Japan)',
     alt: 'The Godzilla head peering over a rooftop in Kabukicho',
@@ -141,6 +164,11 @@ const recentImages: TravelImage[] = [
     alt: 'Rooftop view over the signs and towers of Akihabara',
   },
   {
+    img: jinguGaienPortrait2,
+    title: jinguGaien,
+    alt: 'Standing in a grey overcoat against a clear blue sky, with ginkgo trees on either side',
+  },
+  {
     img: sensojiMainHall,
     title: 'Senso-ji Main Hall, Asakusa, Tokyo (Japan)',
     alt: 'The red main hall of Senso-ji glowing in low evening sun',
@@ -149,6 +177,11 @@ const recentImages: TravelImage[] = [
     img: illawarraCoast,
     title: 'Illawarra Coast (Australia)',
     alt: 'A grassy clifftop looking south along the coast under heavy cloud',
+  },
+  {
+    img: jinguGaienPath,
+    title: jinguGaien,
+    alt: 'Crowds walking under a tunnel of ginkgo trees on a path carpeted with fallen yellow leaves',
   },
   {
     img: sydneyOperaHouse2,

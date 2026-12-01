@@ -42,8 +42,9 @@ const generateImage = async (req: NextRequest) => {
     bodyFont,
   ]);
   const { searchParams } = req.nextUrl;
-  // The portrait (Tokyo Skytree behind) is loaded by URL from the site's own
-  // public folder, not bundled: edge functions have a 1 MB size limit on
+  // The portrait (Jingu Gaien ginkgo trees behind) is loaded by URL from the
+  // site's own public folder, not bundled. It stays a JPEG because the card
+  // renderer does not decode WebP. It is not bundled because edge functions have a 1 MB size limit on
   // Vercel's Hobby plan, and the fonts already use most of it.
   const photo = new URL('/assets/og-portrait.jpg', req.nextUrl.origin).toString();
   const title = searchParams.get('title') ?? 'Danel Rahmani';
