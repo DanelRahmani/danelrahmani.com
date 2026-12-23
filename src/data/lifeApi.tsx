@@ -4,6 +4,7 @@ import { InstagramIcon } from '../components/icons/InstagramIcon';
 import { XIcon } from '../components/icons/XIcon';
 import { LinkedInIcon } from '../components/icons/LinkedInIcon';
 import { ThreadsIcon } from '../components/icons/ThreadsIcon';
+import { TikTokIcon } from '../components/icons/TikTokIcon';
 import { YouTubeIcon } from '../components/icons/YouTubeIcon';
 import MyWebsite from '../images/logos/mywebsite.png';
 import ServerLogo from '../images/logos/server.png';
@@ -50,6 +51,7 @@ export const AxiomDigital = {
 export const DanelExplains = [
   { name: 'YouTube', link: 'https://www.youtube.com/@DanelExplains', icon: YouTubeIcon },
   { name: 'Instagram', link: 'https://www.instagram.com/danelexplains', icon: InstagramIcon },
+  { name: 'TikTok', link: 'https://www.tiktok.com/@danelexplains', icon: TikTokIcon },
 ] as const;
 
 export type Project = {
