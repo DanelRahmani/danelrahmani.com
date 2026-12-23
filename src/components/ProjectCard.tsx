@@ -32,20 +32,25 @@ export const ProjectCard = ({ project }: { project: Project }) => (
     <div className="relative z-10 mt-auto flex pt-4 text-sm font-medium text-stone-500 transition group-hover:text-primary dark:text-stone-300 dark:group-hover:text-dark-accent">
       {project.links?.length ? (
         <ul className="flex flex-col gap-2">
-          {project.links.map((link) => (
-            <li key={link.href} className="flex items-center">
-              {link.href.startsWith('https://github.com/') ? (
-                <span className="flex h-6 w-6 flex-none items-center justify-center">
-                  <GitHubIcon className="h-4 w-4 fill-current" />
-                </span>
-              ) : (
-                <LinkIcon className="h-6 w-6 flex-none" />
-              )}
-              <a href={link.href} target="_blank" rel="noopener noreferrer" className="ml-2">
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {project.links.map((link) => {
+            const BrandIcon =
+              link.icon ?? (link.href.startsWith('https://github.com/') ? GitHubIcon : null);
+
+            return (
+              <li key={link.href} className="flex items-center">
+                {BrandIcon ? (
+                  <span className="flex h-6 w-6 flex-none items-center justify-center">
+                    <BrandIcon className="h-4 w-4 fill-current" />
+                  </span>
+                ) : (
+                  <LinkIcon className="h-6 w-6 flex-none" />
+                )}
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="ml-2">
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
     </div>

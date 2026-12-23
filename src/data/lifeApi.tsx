@@ -45,6 +45,13 @@ export const AxiomDigital = {
   logo: AxiomDigitalLogo,
 } as const;
 
+// The Danel Explains channels, kept apart from the personal profiles in SocialMedia
+// so the two Instagram accounts are never confused.
+export const DanelExplains = [
+  { name: 'YouTube', link: 'https://www.youtube.com/@DanelExplains', icon: YouTubeIcon },
+  { name: 'Instagram', link: 'https://www.instagram.com/danelexplains', icon: InstagramIcon },
+] as const;
+
 export type Project = {
   title: string;
   category: ProjectCategory;
@@ -54,6 +61,8 @@ export type Project = {
   links?: {
     label: string;
     href: string;
+    /** Brand icon; GitHub links get theirs automatically. */
+    icon?: React.ComponentType<{ className?: string }>;
   }[];
 };
 
@@ -73,7 +82,10 @@ export const MyCurrentProjects: Project[] = [
     description:
       'A free library of the study books I write for my International Business courses, from finance and macroeconomics to statistics and law. Read them one chapter at a time or download the PDFs.',
     logo: StudyBooksLogo,
-    links: [{ label: 'books.danelrahmani.com', href: 'https://books.danelrahmani.com' }],
+    links: [
+      { label: 'books.danelrahmani.com', href: 'https://books.danelrahmani.com' },
+      ...DanelExplains.map(({ name, link, icon }) => ({ label: name, href: link, icon })),
+    ],
   },
   {
     title: 'EconoSift',
@@ -192,13 +204,6 @@ export const SocialMedia = [
   { name: 'Threads', link: 'https://www.threads.net/@danelrahmani', icon: ThreadsIcon },
   { name: 'Github', link: 'https://github.com/danelrahmani', icon: GitHubIcon },
   { name: 'LinkedIn', link: 'https://www.linkedin.com/in/danelrahmani', icon: LinkedInIcon },
-] as const;
-
-// The Danel Explains channels, kept apart from the personal profiles above
-// so the two Instagram accounts are never confused.
-export const DanelExplains = [
-  { name: 'YouTube', link: 'https://www.youtube.com/@DanelExplains', icon: YouTubeIcon },
-  { name: 'Instagram', link: 'https://www.instagram.com/danelexplains', icon: InstagramIcon },
 ] as const;
 
 // The start-page ledger cards are derived from the résumé data so the two

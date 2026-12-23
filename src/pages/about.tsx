@@ -124,7 +124,9 @@ export default function AboutMe() {
                 I study International Business at the University of Groningen (2024-2027), where I
                 am also part of the Honours College. Until March 2027 I am on exchange at Waseda
                 University in Tokyo, at the School of Political Science and Economics, studying
-                money and banking, macroeconomics and econometrics. The details are on my{' '}
+                money and banking, macroeconomics and econometrics. I turn my courses into{' '}
+                <ExternalLink href="https://books.danelrahmani.com">study books</ExternalLink> that
+                anyone can read for free. The details of my studies are on my{' '}
                 <Link
                   href="/resume"
                   className="underline decoration-primary/40 underline-offset-2 transition hover:decoration-primary dark:decoration-dark-accent/50 dark:hover:decoration-dark-accent"
