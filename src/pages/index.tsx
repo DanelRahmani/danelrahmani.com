@@ -18,7 +18,7 @@ import { SelectedWork } from '../components/home/SelectedWork';
 import { ThreadSoFar } from '../components/home/ThreadSoFar';
 import { TokyoClock } from '../components/home/TokyoClock';
 import { NotePreview } from '../components/notes/NotePreview';
-import { About, AxiomDigital, Name, SocialMedia } from '../data/lifeApi';
+import { About, AxiomDigital, DanelExplains, Name, SocialMedia } from '../data/lifeApi';
 import { Note, notesApi } from '../lib/notesApi';
 import { buildOpenGraphUrl } from '../lib/og';
 
@@ -65,7 +65,7 @@ const personJsonLd = JSON.stringify({
     '@type': 'CollegeOrUniversity',
     name: 'University of Groningen',
   },
-  sameAs: SocialMedia.map((profile) => profile.link),
+  sameAs: [...SocialMedia, ...DanelExplains].map((profile) => profile.link),
 });
 
 export default function Home({ latestNotes }: Props) {

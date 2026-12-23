@@ -4,6 +4,7 @@ import { InstagramIcon } from '../components/icons/InstagramIcon';
 import { XIcon } from '../components/icons/XIcon';
 import { LinkedInIcon } from '../components/icons/LinkedInIcon';
 import { ThreadsIcon } from '../components/icons/ThreadsIcon';
+import { YouTubeIcon } from '../components/icons/YouTubeIcon';
 import MyWebsite from '../images/logos/mywebsite.png';
 import ServerLogo from '../images/logos/server.png';
 import RahmaniLogo from '../images/logos/rahmani.svg';
@@ -16,6 +17,7 @@ import EconoSimLogo from '../images/logos/econosim.svg';
 import RunwayLogo from '../images/logos/runway.svg';
 import ValuationModelsLogo from '../images/logos/valuation-models.svg';
 import DeskSeekLogo from '../images/logos/deskseek.png';
+import StudyBooksLogo from '../images/logos/study-books.svg';
 import { ProjectCategory } from '../lib/projects';
 import { education, experience } from './resume';
 
@@ -63,6 +65,15 @@ export const MyCurrentProjects: Project[] = [
     description: 'My own digital agency focused on AI integration and digital transformation for businesses.',
     logo: AxiomDigitalLogo,
     links: [{ label: 'axiomdigital.nl', href: 'https://axiomdigital.nl' }],
+  },
+  {
+    title: 'Study Books',
+    category: 'business',
+    techStack: ['JavaScript', 'Markdown', 'KaTeX', 'CSS'],
+    description:
+      'A free library of the study books I write for my International Business courses, from finance and macroeconomics to statistics and law. Read them one chapter at a time or download the PDFs.',
+    logo: StudyBooksLogo,
+    links: [{ label: 'books.danelrahmani.com', href: 'https://books.danelrahmani.com' }],
   },
   {
     title: 'EconoSift',
@@ -181,6 +192,13 @@ export const SocialMedia = [
   { name: 'Threads', link: 'https://www.threads.net/@danelrahmani', icon: ThreadsIcon },
   { name: 'Github', link: 'https://github.com/danelrahmani', icon: GitHubIcon },
   { name: 'LinkedIn', link: 'https://www.linkedin.com/in/danelrahmani', icon: LinkedInIcon },
+] as const;
+
+// The Danel Explains channels, kept apart from the personal profiles above
+// so the two Instagram accounts are never confused.
+export const DanelExplains = [
+  { name: 'YouTube', link: 'https://www.youtube.com/@DanelExplains', icon: YouTubeIcon },
+  { name: 'Instagram', link: 'https://www.instagram.com/danelexplains', icon: InstagramIcon },
 ] as const;
 
 // The start-page ledger cards are derived from the résumé data so the two

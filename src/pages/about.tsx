@@ -14,6 +14,7 @@ import { buildOpenGraphUrl } from '../lib/og';
 import {
   AboutExtended,
   Books,
+  DanelExplains,
   SocialMedia,
   Music,
   Series,
@@ -52,8 +53,8 @@ export default function AboutMe() {
           <div className="lg:order-first lg:row-span-2">
             <PageTitle>Hi, I am Danel Rahmani</PageTitle>
             <div className="mt-6 text-base">{AboutExtended}</div>
-            <div className="mt-6 flex items-center gap-6">
-              <ul role="list" className="flex items-center gap-6">
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <ul role="list" className="flex flex-wrap items-center gap-6">
                 {SocialMedia.map((socialProfile) => (
                   <SocialLink
                     key={socialProfile.name}
@@ -75,6 +76,21 @@ export default function AboutMe() {
               >
                 Résumé
               </Link>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="text-sm text-stone-600 dark:text-stone-400">Danel Explains</p>
+              <ul role="list" className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {DanelExplains.map((channel) => (
+                  <SocialLink
+                    key={channel.name}
+                    aria-label={`Danel Explains on ${channel.name}`}
+                    href={channel.link}
+                    icon={channel.icon}
+                  >
+                    {channel.name}
+                  </SocialLink>
+                ))}
+              </ul>
             </div>
             <Section>
               <Section.Title as="h2">Now</Section.Title>
