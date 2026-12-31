@@ -76,6 +76,17 @@ import jinguGaienPath from './JinguGaienPath.webp';
 import jinguGaienPortrait1 from './JinguGaienPortrait1.webp';
 import jinguGaienPortrait2 from './JinguGaienPortrait2.webp';
 
+import mtFujiSunset from './MtFujiSunset.svg';
+import melbourneTram from './MelbourneTram.svg';
+import xiamenBay from './XiamenBay.svg';
+import shibuyaAerial from './ShibuyaAerial.svg';
+import parisEiffelTower from './ParisEiffelTower.svg';
+import parisArcDeTriomphe from './ParisArcDeTriomphe.svg';
+import parisNotreDame from './ParisNotreDame.svg';
+import hamburgTower from './HamburgTower.svg';
+import groningenSnow from './GroningenSnow.svg';
+import melbourneYarra from './MelbourneYarra.svg';
+
 type TravelImage = { img: StaticImageData; title: string; alt: string };
 
 const jinguGaien = 'Jingu Gaien Ginkgo Avenue, Tokyo (Japan)';
@@ -88,6 +99,56 @@ const jinguGaien = 'Jingu Gaien Ginkgo Avenue, Tokyo (Japan)';
  * consecutive entries come from different places.
  */
 const recentImages: TravelImage[] = [
+  {
+    img: mtFujiSunset,
+    title: 'Mt Fuji, Tokyo (Japan)',
+    alt: 'Mt Fuji at sunset over Tokyo, seen from the Skytree',
+  },
+  {
+    img: parisEiffelTower,
+    title: 'Eiffel Tower, Paris (France)',
+    alt: 'The Eiffel Tower, Paris',
+  },
+  {
+    img: melbourneTram,
+    title: 'Melbourne (Australia)',
+    alt: 'A City Circle tram in Melbourne',
+  },
+  {
+    img: xiamenBay,
+    title: 'Xiamen (China)',
+    alt: 'The bay at Xiamen',
+  },
+  {
+    img: shibuyaAerial,
+    title: 'Shibuya, Tokyo (Japan)',
+    alt: 'Shibuya seen from above',
+  },
+  {
+    img: hamburgTower,
+    title: 'Hamburg (Germany)',
+    alt: 'The Heinrich Hertz Tower, Hamburg',
+  },
+  {
+    img: parisArcDeTriomphe,
+    title: 'Arc de Triomphe, Paris (France)',
+    alt: 'The Arc de Triomphe, Paris',
+  },
+  {
+    img: groningenSnow,
+    title: 'Groningen (Netherlands)',
+    alt: 'A snowy park in Groningen',
+  },
+  {
+    img: melbourneYarra,
+    title: 'Melbourne (Australia)',
+    alt: 'The Melbourne skyline along the Yarra River',
+  },
+  {
+    img: parisNotreDame,
+    title: 'Notre-Dame, Paris (France)',
+    alt: 'Notre-Dame, Paris',
+  },
   {
     img: omoideYokocho,
     title: 'Omoide Yokocho, Shinjuku, Tokyo (Japan)',
