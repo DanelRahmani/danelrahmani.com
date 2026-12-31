@@ -96,7 +96,7 @@ export default function AboutMe() {
               <Section.Title as="h2">Now</Section.Title>
               <Section.Content>
                 I am looking for a summer 2027 internship in corporate finance, M&amp;A or asset
-                management. I am based in Groningen, in Tokyo until March, and willing to relocate.
+                management. I am based in Groningen, in Tokyo until February, and willing to relocate.
                 My{' '}
                 <Link
                   href="/resume"
@@ -122,7 +122,7 @@ export default function AboutMe() {
               <Section.Title as="h2">Study</Section.Title>
               <Section.Content>
                 I study International Business at the University of Groningen (2024-2027), where I
-                am also part of the Honours College. Until March 2027 I am on exchange at Waseda
+                am also part of the Honours College. Until February 2027 I am on exchange at Waseda
                 University in Tokyo, at the School of Political Science and Economics, studying
                 money and banking, macroeconomics and econometrics. I turn my courses into{' '}
                 <ExternalLink href="https://books.danelrahmani.com">study books</ExternalLink> that
@@ -134,6 +134,19 @@ export default function AboutMe() {
                   résumé
                 </Link>
                 .
+              </Section.Content>
+            </Section>
+            <Section>
+              <Section.Title as="h2">Sharing knowledge</Section.Title>
+              <Section.Content>
+                I believe knowledge should be shared, not hoarded. Education should be free and
+                accessible, because we all stand on the shoulders of giants, and the best way to
+                repay that is to become one of those shoulders for someone else. That is why I
+                turn my course summaries into{' '}
+                <ExternalLink href="https://books.danelrahmani.com">free study books</ExternalLink>{' '}
+                anyone can read, and why each chapter also becomes a short animated lecture on
+                YouTube, TikTok and Instagram as Danel Explains. If a student somewhere understands
+                macroeconomics a little better because of something I made, the system works.
               </Section.Content>
             </Section>
             <Section>
